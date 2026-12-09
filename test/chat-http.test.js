@@ -42,7 +42,7 @@ describe("API del chat web", () => {
     for (let i = 0; i < 3; i++) expect((await m.POST(pedir({ sesion: SESION, texto: "hola" }))).status).toBe(200);
     const r = await m.POST(pedir({ sesion: SESION, texto: "hola" }));
     expect(r.status).toBe(429);
-    expect((await r.json()).error).toMatch(/WhatsApp/);
+    expect((await r.json()).error).toMatch(/Llama a la notaría/);
   });
 
   it("limita los mensajes por dirección IP aunque cambie la sesión", async () => {

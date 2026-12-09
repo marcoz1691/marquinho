@@ -1,5 +1,5 @@
 {
-  "_nota": "Datos tomados de directorios públicos (oct. 2026); WhatsApp confirmado por el cliente. Confirmar con la notaría: correo y ubicación exacta del mapa.",
+  "_nota": "Datos tomados de directorios públicos (oct. 2026). Sin WhatsApp público por ahora. Confirmar con la notaría: correo y ubicación exacta del mapa.",
   "nombre": "Notaría 41 de Quito",
   "notario": "Dr. Dobri Albornoz Donoso",
   "cargo": "Notario Cuadragésimo Primero del Cantón Quito",
@@ -12,7 +12,7 @@
     "02 600 1141",
     "02 600 4141"
   ],
-  "whatsapp": "593996530276",
+  "whatsapp": "",
   "correo": "notaria41uio@gmail.com",
   "horario": {
     "dias": [

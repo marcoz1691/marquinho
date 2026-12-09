@@ -177,7 +177,7 @@ function contexto(conv, t, C, funciones) {
   const avisos = (C.data.avisos || []).filter((a) => (!a.desde || a.desde <= iso) && (!a.hasta || iso <= a.hasta)).map((a) => a.msg);
   const canal = esWeb(conv)
     ? "Canal: chat de la página web. Para enviar documentos ofrece «Subir documentos» de la tarjeta de su cita; si aún no tiene cita, ayúdala a solicitarla" +
-      ". Para solicitar una cita pide también su número de celular, porque los avisos de su cita llegarán por WhatsApp. No hay atención humana en vivo en la web: si pide hablar con una persona, ofrece el WhatsApp o el teléfono de la notaría y, si te da su celular, avisa al personal para que lo contacte."
+      ". Para solicitar una cita pide también su número de celular, porque los avisos de su cita llegarán por WhatsApp. No hay atención humana en vivo en la web: si pide hablar con una persona, ofrece el teléfono de la notaría y, si te da su celular, avisa al personal para que lo contacte."
     : "Canal: WhatsApp.";
   return [`Fecha y hora en Quito: ${fechaTxt} (${iso}). La notaría está ${abierta ? "abierta" : "cerrada"} en este momento.`,
     canal,

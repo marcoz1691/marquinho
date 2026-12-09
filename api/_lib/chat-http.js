@@ -7,7 +7,7 @@ import { registrarConsentimiento } from "./consentimiento.js";
 
 const HORA = 3600 * 1000, DIA = 24 * HORA;
 const LIMITES = { porSesion: 30, porIp: 80, porDia: 1500 };
-const SATURADO = "Por ahora el asistente de la web recibió muchos mensajes. Escríbenos por WhatsApp o llama a la notaría y te ayudamos.";
+const SATURADO = "Por ahora el asistente de la web recibió muchos mensajes. Llama a la notaría y te ayudamos.";
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
 const TEXTO_CHAT = "Casillas del chat web: acepto los términos y condiciones; autorizo el tratamiento de mis datos según el aviso de privacidad";

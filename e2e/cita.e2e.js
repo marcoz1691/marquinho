@@ -109,8 +109,8 @@ test("409 por hora ocupada vuelve a día y hora con disponibilidad nueva", async
   await expect(page.locator("#a-datos")).toBeDisabled();
 });
 
-test("si ya tiene una cita, el aviso sale junto al botón con WhatsApp y teléfono @movil", async ({ page }) => {
-  const error = "Ya tienes una cita activa con este celular. Si necesitas cambiarla o no recuerdas tu ticket, escríbenos por WhatsApp o llámanos.";
+test("si ya tiene una cita, el aviso sale junto al botón con el teléfono @movil", async ({ page }) => {
+  const error = "Ya tienes una cita activa con este celular. Si necesitas cambiarla o no recuerdas tu ticket, llámanos.";
   await abrir(page, () => ({ status: 409, json: { error } }));
   await noSe(page);
   await elegirHora(page);
@@ -118,7 +118,8 @@ test("si ya tiene una cita, el aviso sale junto al botón con WhatsApp y teléfo
   await page.locator("#confirmar").click();
   const aviso = page.locator("#error-envio");
   await expect(aviso).toContainText(error);
-  await expect(aviso.getByRole("link", { name: "Escríbenos por WhatsApp", exact: true })).toBeVisible();
+  await expect(aviso.locator('a[href^="tel:"]').first()).toBeVisible();
+  await expect(aviso.locator('a[href*="wa.me"]')).toHaveCount(0);
   await expect(aviso).toBeInViewport();
   await expect(page.locator("#paso-3")).toBeVisible();
   await expect(page.locator("#confirmar")).toHaveText("Confirmar mi cita");
@@ -192,14 +193,15 @@ test("sin disponibilidad o red muestra alternativas", async ({ page }) => {
   await page.route("**/api/cita", (route) => route.abort("internetdisconnected"));
   await page.goto("/cita.html");
   await expect(page.locator("#alternativas")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Escríbenos por WhatsApp", exact: true })).toBeVisible();
+  await expect(page.locator('#alternativas a[href^="tel:"]').first()).toBeVisible();
+  await expect(page.locator('#alternativas a[href*="wa.me"]')).toHaveCount(0);
 });
 
-test("sin horas disponibles ofrece WhatsApp y teléfono", async ({ page }) => {
+test("sin horas disponibles ofrece el teléfono, sin WhatsApp", async ({ page }) => {
   await page.route("**/api/cita", (route) => route.fulfill({ json: { dias: [], horario: "Lunes a viernes", tramites: [], categorias: [] } }));
   await page.goto("/cita.html");
   await expect(page.locator("#estado")).toContainText("No quedan horas libres");
   await expect(page.locator("#a-fecha")).toBeDisabled();
-  await expect(page.getByRole("link", { name: "Escríbenos por WhatsApp", exact: true })).toBeVisible();
+  await expect(page.locator('#alternativas a[href*="wa.me"]')).toHaveCount(0);
   await expect(page.locator('#alternativas a[href^="tel:"]').first()).toBeVisible();
 });

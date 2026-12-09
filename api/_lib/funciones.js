@@ -34,11 +34,11 @@ export async function leerAjustes(almacen) {
 export function errorWeb(ajustes, id) {
   const f = leerFunciones(ajustes);
   if (funcionWebActiva(f, id)) return null;
-  const error = !f.sitio ? "El sitio de la notaría está en preparación. Escríbenos por WhatsApp o llámanos." : {
-    chatWeb: "El asistente de la web no está disponible por ahora. Escríbenos por WhatsApp o llámanos.",
-    agenda: "La agenda en línea no está disponible por ahora. Escríbenos por WhatsApp o llámanos para agendar.",
+  const error = !f.sitio ? "El sitio de la notaría está en preparación. Llámanos y te ayudamos." : {
+    chatWeb: "El asistente de la web no está disponible por ahora. Llámanos y te ayudamos.",
+    agenda: "La agenda en línea no está disponible por ahora. Llámanos para agendar.",
     documentos: "Por ahora no recibimos documentos por la web. Tráelos a tu cita.",
-    portal: "Las cuentas de cliente no están disponibles por ahora. Puedes seguir tu trámite con tu ticket por WhatsApp o en la notaría.",
+    portal: "Las cuentas de cliente no están disponibles por ahora. Puedes seguir tu trámite con tu ticket llamando o en la notaría.",
     pagosEnLinea: "El pago en línea no está disponible: paga en la notaría el día de tu trámite."
   }[id];
   return { error, apagada: true };
