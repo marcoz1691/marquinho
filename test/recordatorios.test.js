@@ -55,10 +55,10 @@ describe("resumenDelDia", () => {
     const r = await almacen.crearSolicitudCita({ conversacionId: c.id, tramiteId: "poder", fecha: "2026-10-07", hora: "10:00", nombre: "Eva" });
     await almacen.actualizarCita(r.id, { estado: "rechazada" });
     const whatsapp = { enviarPlantilla: vi.fn(async () => ({})) };
-    const n = await resumenDelDia({ almacen, whatsapp, contenido, plantilla: "aviso_personal", destino: "593996530276", ahora });
+    const n = await resumenDelDia({ almacen, whatsapp, contenido, plantilla: "aviso_personal", destino: "593999999998", ahora });
     expect(n).toBe(2);
     const [destino, plantilla, [texto]] = whatsapp.enviarPlantilla.mock.calls[0];
-    expect([destino, plantilla]).toEqual(["593996530276", "aviso_personal"]);
+    expect([destino, plantilla]).toEqual(["593999999998", "aviso_personal"]);
     expect(texto).toMatch(/Citas de hoy \(2\).*09:00 Ana.*pendiente.*11:00 Luis.*Poder especial/);
     expect(texto).not.toMatch(/Eva/);
     expect(texto).not.toMatch(/\n/);
@@ -66,7 +66,7 @@ describe("resumenDelDia", () => {
 
   it("no manda nada si hoy no hay citas", async () => {
     const whatsapp = { enviarPlantilla: vi.fn(async () => ({})) };
-    expect(await resumenDelDia({ almacen: crearAlmacenMemoria(), whatsapp, contenido, plantilla: "aviso_personal", destino: "593996530276", ahora })).toBe(0);
+    expect(await resumenDelDia({ almacen: crearAlmacenMemoria(), whatsapp, contenido, plantilla: "aviso_personal", destino: "593999999998", ahora })).toBe(0);
     expect(whatsapp.enviarPlantilla).not.toHaveBeenCalled();
   });
 });

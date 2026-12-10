@@ -4,7 +4,7 @@ import { crearAlmacenMemoria } from "../api/_lib/almacen-memoria.js";
 
 const preparar = () => {
   const whatsapp = { enviarTexto: vi.fn(async () => ({})), enviarPlantilla: vi.fn(async () => ({})) };
-  return { whatsapp, w: limitarPlantillas(whatsapp, crearAlmacenMemoria(), { porDia: 2, exentos: ["593996530276"], ahora: () => 1_000_000 }) };
+  return { whatsapp, w: limitarPlantillas(whatsapp, crearAlmacenMemoria(), { porDia: 2, exentos: ["593999999998"], ahora: () => 1_000_000 }) };
 };
 
 describe("limitarPlantillas", () => {
@@ -19,7 +19,7 @@ describe("limitarPlantillas", () => {
 
   it("no limita el WhatsApp del personal ni los mensajes de texto normales", async () => {
     const { w, whatsapp } = preparar();
-    for (let i = 0; i < 5; i++) await w.enviarPlantilla("593996530276", "aviso_personal", ["x"]);
+    for (let i = 0; i < 5; i++) await w.enviarPlantilla("593999999998", "aviso_personal", ["x"]);
     for (let i = 0; i < 5; i++) await w.enviarTexto("593991112233", "hola");
     expect(whatsapp.enviarPlantilla).toHaveBeenCalledTimes(5);
     expect(whatsapp.enviarTexto).toHaveBeenCalledTimes(5);

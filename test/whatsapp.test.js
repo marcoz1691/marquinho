@@ -78,7 +78,7 @@ describe("crearWhatsApp", () => {
 
   it("envía una plantilla con sus parámetros", async () => {
     const fetch = vi.fn(async () => new Response("{}", { status: 200 }));
-    await nuevo(fetch).enviarPlantilla("593996530276", "aviso_personal", ["Ana pidió una cita"]);
+    await nuevo(fetch).enviarPlantilla("593999999998", "aviso_personal", ["Ana pidió una cita"]);
     const body = JSON.parse(fetch.mock.calls[0][1].body);
     expect(body).toMatchObject({ type: "template", template: { name: "aviso_personal", language: { code: "es" },
       components: [{ type: "body", parameters: [{ type: "text", text: "Ana pidió una cita" }] }] } });

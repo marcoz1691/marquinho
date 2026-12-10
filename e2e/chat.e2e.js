@@ -55,13 +55,13 @@ test.describe("Chat del asistente", () => {
   });
 
   test("CF-114 da formato a negritas, listas y enlaces de la respuesta", async ({ page }) => {
-    await simularApi(page, () => ({ json: { respuestas: ["Necesitas *cédula*:\n• Original\n• Copia\nEscríbenos a wa.me/593996530276"] } }));
+    await simularApi(page, () => ({ json: { respuestas: ["Necesitas *cédula*:\n• Original\n• Copia\nEscríbenos a wa.me/593999999998"] } }));
     await abrirChat(page);
     await escribir(page, "Requisitos");
     const r = mensajes(page, "asistente").last();
     await expect(r.locator("strong")).toHaveText("cédula");
     await expect(r.locator("li")).toHaveText(["Original", "Copia"]);
-    await expect(r.locator("a")).toHaveAttribute("href", "https://wa.me/593996530276");
+    await expect(r.locator("a")).toHaveAttribute("href", "https://wa.me/593999999998");
   });
 
   test("CF-115 el HTML en mensajes y respuestas se muestra como texto (sin XSS)", async ({ page }) => {

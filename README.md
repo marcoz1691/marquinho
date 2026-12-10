@@ -55,7 +55,7 @@ La guía para el notario está en [cms/GUIA-NOTARIO.md](cms/GUIA-NOTARIO.md).
    - token de verificación: el mismo valor que pongas en `WHATSAPP_VERIFY_TOKEN`;
    - suscripción: campo `messages`.
 7. Crea y envía a aprobación cuatro **plantillas** en español, de categoría Utility:
-   - `aviso_personal`, con el cuerpo `Aviso del asistente: {{1}}`. Es la que avisa al personal (0996530276) de citas, documentos y derivaciones.
+   - `aviso_personal`, con el cuerpo `Aviso del asistente: {{1}}`. Es la que avisa al personal de citas, documentos y derivaciones, si `AVISOS_WHATSAPP` tiene un número (hoy está desactivado).
    - `recordatorio_cita`, con el cuerpo `Hola {{1}}, te recordamos tu cita para {{2}} mañana a las {{3}} en la Notaría 41. Trae tus documentos originales.`
    - `cita_confirmada`, con el cuerpo `Hola {{1}}, tu cita para {{2}} quedó confirmada para el {{3}} a las {{4}} en la Notaría 41.`
    - `cita_rechazada`, con el cuerpo `Hola {{1}}, no pudimos confirmar tu cita del {{2}} a las {{3}}. Escríbenos otro horario y te ayudamos.`
