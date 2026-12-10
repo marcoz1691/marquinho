@@ -306,19 +306,13 @@ test.describe("Páginas secundarias", () => {
 
 
 test.describe("Flujo de WhatsApp y agenda", () => {
-  test("muestra el inicio, los tres pasos y la alternativa sin chat", async ({ page }) => {
+  test("sin número de WhatsApp no se muestra la sección, su menú ni ningún enlace a wa.me", async ({ page }) => {
+    expect(notaria.whatsapp).toBe("");
     await abrirPortada(page);
-    const seccion = page.locator("#whatsapp");
-    const boton = seccion.getByRole("link", { name: "Escribir por WhatsApp", exact: true });
-    await expect(boton).toHaveAttribute("href", "https://wa.me/593996530276?text=" + encodeURIComponent("Hola, quiero hacer un trámite"));
-    await expect(seccion.locator("#waNumero")).toHaveText("+593 99 653 0276");
-    await expect(seccion.locator("#waHorario")).toHaveText(notaria.horario.texto);
-    await expect(seccion.locator(".wa-pasos > li")).toHaveCount(3);
-    for (const paso of await seccion.locator(".wa-pasos > li").all()) await expect(paso).toBeVisible();
-    await expect(seccion.getByRole("link", { name: "Agenda tu cita aquí", exact: true })).toHaveAttribute("href", "cita.html");
-    await expect(seccion.getByRole("link", { name: "aviso de privacidad", exact: true })).toHaveAttribute("href", "privacidad.html");
-    await expect(seccion.locator(".wa-ejemplo")).toContainText("4821");
-    await expect(seccion.locator("#waEjemploRequisitos")).toContainText("Costo referencial:");
+    await expect(page.locator("#whatsapp")).toBeHidden();
+    await expect(page.locator("#menuWhatsapp")).toBeHidden();
+    await expect(page.locator('a[href*="wa.me/"]:visible')).toHaveCount(0);
+    await expect(page.locator("body")).not.toContainText("653 0276");
   });
 
   test("enlaza la agenda desde el menú, la portada y un trámite", async ({ page }) => {
@@ -335,7 +329,7 @@ test.describe("Flujo de WhatsApp y agenda", () => {
     await page.keyboard.press("Escape");
     for (const width of [390, 1366]) {
       await page.setViewportSize({ width, height: 844 });
-      await page.locator("#whatsapp").scrollIntoViewIfNeeded();
+      await page.locator("#contacto").scrollIntoViewIfNeeded();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
   });

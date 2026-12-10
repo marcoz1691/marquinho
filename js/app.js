@@ -224,8 +224,9 @@ import { norm, money, precioTexto, montoEscrito, estaAbierto, calcularConHabilit
     var ejemplo = state.data.tramites.find(function (t) { return t.id === "poder-natural"; });
     if (ejemplo) $("#waEjemploRequisitos").innerHTML = '<b>Sofía</b>Para un poder de persona natural necesitas: ' + esc(ejemplo.req.join("; ")) + '. Costo referencial: ' + esc(precio(ejemplo)) + '. Confirma el total según tu caso. Envía fotos para la revisión previa.';
     $("#waHorario").textContent = N.horario.texto;
-    $("#waInicio").hidden = !tieneWa();
-    $("#waNumero").hidden = !tieneWa();
+    // Sin número no se muestra nada de WhatsApp: ni la sección ni su enlace del menú.
+    $("#whatsapp").hidden = !tieneWa();
+    $("#menuWhatsapp").hidden = !tieneWa();
     if (tieneWa()) {
       $("#waInicio").href = wa("Hola, quiero hacer un trámite");
       var numeroWa = N.whatsapp.replace(/\D/g, "");

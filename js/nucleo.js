@@ -144,7 +144,6 @@ export function desdeHoja(tabs, base) {
   set("frasedeportada", function (v) { N.frasePortada = v; });
   set("direccion", function (v) { N.direccion = v; });
   set("telefonos", function (v) { N.telefonos = v.split(/[,;\/]+/).map(function (s) { return s.trim(); }).filter(Boolean); });
-  set("whatsapp", function (v) { N.whatsapp = v; });
   set("correo", function (v) { N.correo = v; });
   set("horario", function (v) { N.horario.texto = v; });
   set("notadelhorario", function (v) { N.horario.nota = v; });

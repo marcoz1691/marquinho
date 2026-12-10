@@ -41,7 +41,7 @@ Estado: **Pasa** = funciona; **Pasa (corregido)** = defecto encontrado en la rev
 | ID | Caso | Resultado esperado | Estado |
 |----|------|--------------------|--------|
 | CF-30 | Marcar requisitos y recargar | Las casillas siguen marcadas | Pasa |
-| CF-31 | Botones de WhatsApp | `wa.me/593996530276` con el nombre del trámite en el mensaje | Pasa |
+| CF-31 | Botones de WhatsApp | Sin número de la notaría no se muestran | Pasa |
 | CF-32 | "Calcular costo" | La calculadora se posiciona con ese trámite y su total | Pasa |
 | CF-33 | "Compartir" (móvil con menú nativo) | Comparte nombre, requisitos y enlace `#t-<id>` | Pasa |
 | CF-34 | "Compartir" sin menú nativo | Abre WhatsApp con el texto | Pasa |

@@ -132,9 +132,9 @@ test.describe("Asistente a pantalla completa", () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("Trae tu *cédula*.");
   });
 
-  test("CF-138 enlaza a WhatsApp, a la portada y al aviso de privacidad", async ({ page }) => {
+  test("CF-138 enlaza a la portada y al aviso de privacidad, sin WhatsApp", async ({ page }) => {
     await page.goto("/asistente.html");
-    await expect(page.getByRole("link", { name: "Escribir por WhatsApp" })).toHaveAttribute("href", "https://wa.me/" + notaria.whatsapp);
+    await expect(page.locator("#ladoWhatsapp")).toBeHidden();
     await expect(page.getByRole("link", { name: "Volver a la página" })).toHaveAttribute("href", "./");
     await expect(page.getByRole("link", { name: "Aviso de privacidad" })).toHaveAttribute("href", "privacidad.html");
   });

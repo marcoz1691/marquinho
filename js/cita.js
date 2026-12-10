@@ -21,12 +21,12 @@ async function consultar(opciones) {
     const r = await fetch("/api/cita", opciones);
     return { r, b: await r.json() };
   } catch {
-    throw new Error("No pudimos conectar. Inténtalo de nuevo o escríbenos por WhatsApp o teléfono.");
+    throw new Error("No pudimos conectar. Inténtalo de nuevo o llámanos.");
   }
 }
 function contacto(N) {
   return (
-    `<a class="contacto-cita" href="https://wa.me/${esc(String(N.whatsapp).replace(/\D/g, ""))}">Escríbenos por WhatsApp</a>` +
+    (String(N.whatsapp || "").replace(/\D/g, "") ? `<a class="contacto-cita" href="https://wa.me/${esc(String(N.whatsapp).replace(/\D/g, ""))}">Escríbenos por WhatsApp</a>` : "") +
     (N.telefonos || []).map((t) => `<a class="contacto-cita" href="tel:${esc(t.replace(/[^\d+]/g, ""))}">${esc(t)}</a>`).join("")
   );
 }

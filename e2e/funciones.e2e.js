@@ -57,7 +57,7 @@ test("agenda apagada oculta accesos y ofrece contacto", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Agendar cita", exact: true })).toHaveCount(0);
   await page.goto("/cita.html");
   await expect(page.locator("#estado")).toHaveText("La agenda en línea no está disponible por ahora");
-  await expect(page.locator("#alternativas").getByRole("link", { name: "Escríbenos por WhatsApp", exact: true })).toBeVisible();
+  await expect(page.locator('#alternativas a[href*="wa.me"]')).toHaveCount(0);
   await expect(page.locator("#alternativas").getByRole("link", { name: "02 600 1141", exact: true })).toBeVisible();
   await expect(page.locator(".cita-layout")).toBeHidden();
 });
@@ -82,7 +82,8 @@ test("configuración caída conserva los accesos", async ({ page }) => {
   await abrirPortada(page);
   await expect(page.locator(".nav__agenda")).toBeVisible();
   await expect(page.locator("#chatAbrir")).toBeVisible();
-  await expect(page.locator('[data-funcion="documentos"]')).toBeVisible();
+  // Su único acceso está en la sección de WhatsApp, oculta sin número: basta con que no lo apague la configuración.
+  await expect(page.locator('[data-funcion="documentos"]')).toHaveJSProperty("hidden", false);
 });
 test("sitio apagado usa mantenimiento y cabe a 390 px", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

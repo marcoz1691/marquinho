@@ -183,11 +183,11 @@ test.describe("Chat del asistente", () => {
     await expect(chat(page)).toBeHidden();
   });
 
-  test("CF-127 ofrece pasar a WhatsApp con el número de la notaría", async ({ page }) => {
+  test("CF-127 sin número de la notaría no ofrece pasar a WhatsApp", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#lista .tl__item").first()).toBeVisible();
     await page.locator("#chatAbrir").click();
-    await expect(page.getByRole("link", { name: "Prefiero WhatsApp" })).toHaveAttribute("href", "https://wa.me/" + notaria.whatsapp);
+    await expect(page.locator("#chatWhatsapp")).toBeHidden();
   });
 
   test("CF-128 el botón 'pantalla completa' abre la página del asistente", async ({ page }) => {

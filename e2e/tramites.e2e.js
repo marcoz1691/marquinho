@@ -153,15 +153,12 @@ test.describe("Detalle del trámite", () => {
     await expect(casillas.nth(2)).toBeChecked();
   });
 
-  test("CF-31 los botones de WhatsApp llevan el número y el nombre del trámite", async ({ page }) => {
+  test("CF-31 sin número de la notaría el trámite no ofrece WhatsApp", async ({ page }) => {
     await abrirPortada(page, "/#t-divorcio");
-    const consultar = detalle(page).getByRole("link", { name: "Consultar por WhatsApp" });
-    const href = await consultar.getAttribute("href");
-    expect(href).toMatch(new RegExp("^https://wa\\.me/" + notaria.whatsapp + "\\?text="));
-    expect(decodeURIComponent(href.split("text=")[1])).toBe("Hola, quiero información sobre el trámite: " + tramite("divorcio").nombre);
-    await expect(consultar).toHaveAttribute("target", "_blank");
+    await expect(detalle(page).getByRole("link", { name: "Agendar cita" })).toBeVisible();
+    await expect(detalle(page).getByRole("link", { name: "Consultar por WhatsApp" })).toHaveCount(0);
     await expect(detalle(page).getByRole("link", { name: "Agendar cita" })).toHaveAttribute("href", "cita.html?tramite=divorcio");
-    await expect(detalle(page).getByRole("link", { name: "Enviar documentos" })).toHaveAttribute("href", /revisi%C3%B3n%20previa/);
+    await expect(detalle(page).getByRole("link", { name: "Enviar documentos" })).toHaveAttribute("href", /^mailto:.*Revisi%C3%B3n%20previa/);
   });
 
   test("CF-32 'Calcular costo' lleva a la calculadora con el trámite elegido", async ({ page }) => {

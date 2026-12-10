@@ -9,7 +9,7 @@ import { registrarConsentimiento } from "./consentimiento.js";
 import { registrarEvento } from "./eventos.js";
 import { emitirVinculo } from "./vinculos.js";
 import { notariaDe } from "./notaria.js";
-const CITA_ACTIVA = "Ya tienes una cita activa con este celular. Si necesitas cambiarla o no recuerdas tu ticket, escríbenos por WhatsApp o llámanos.";
+const CITA_ACTIVA = "Ya tienes una cita activa con este celular. Si necesitas cambiarla o no recuerdas tu ticket, llámanos.";
 const TEXTO_FORMULARIO = "Casillas de la web: acepto los términos y condiciones; autorizo el tratamiento de mis datos según el aviso de privacidad";
 const HORA = 3600e3,
   DIA = 864e5;
@@ -81,7 +81,7 @@ export function crearManejadorCita({
         return json({ error: "Elige un día y una hora válidos." }, 400);
       // Cuenta intentos válidos, también los que encuentran una cita activa o un cupo ocupado.
       const nCel = await almacen.contarUso("cita:celular:" + contacto, DIA, t.getTime());
-      if (nCel > limites.porCelular) return json({ error: "Ya intentaste agendar varias veces hoy. Escríbenos por WhatsApp o llámanos." }, 429);
+      if (nCel > limites.porCelular) return json({ error: "Ya intentaste agendar varias veces hoy. Llámanos y te ayudamos." }, 429);
       const previa = await almacen.conversacionPorTelefono("form:" + contacto);
       const activa =
         previa &&
@@ -100,7 +100,7 @@ export function crearManejadorCita({
         almacen.contarUso("cita:dia", DIA, t.getTime())
       ]);
       if (nIp > limites.porIp || nDia > limites.porDia)
-        return json({ error: "Hoy recibimos muchas reservas. Escríbenos por WhatsApp o llámanos para agendar." }, 429);
+        return json({ error: "Hoy recibimos muchas reservas. Llámanos para agendar." }, 429);
       const conv = await almacen.conversacion("form:" + contacto, nombre);
       if (!previa) await registrar(almacen, "conv.nueva.formulario", 1, t);
       await almacen.actualizarConversacion(conv.id, {

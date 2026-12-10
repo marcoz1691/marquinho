@@ -47,7 +47,8 @@ describe("desdeHoja", () => {
   it("aplica la configuración sobre los datos locales", () => {
     const r = desdeHoja(tabs, base);
     expect(r.tarifas.sbu).toBe(500);
-    expect(r.notaria.whatsapp).toBe("593999999999");
+    // El WhatsApp no se toma de la hoja: la web no publica ningún número de WhatsApp.
+    expect(r.notaria.whatsapp).toBe(base.notaria.whatsapp);
   });
 
   it("conserva las preguntas locales si la hoja no trae la pestaña", () => {

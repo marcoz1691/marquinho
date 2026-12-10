@@ -17,8 +17,8 @@ nombreAsistente().then((n) => { nombre = n; mostrarNombre(n); document.title = n
 
 // Número de WhatsApp de la notaría (mismo dato que usa la página principal).
 fetch("data/notaria.json").then((r) => r.json()).then((n) => {
-  $("#asistenteContacto").innerHTML = `<a href="https://wa.me/${esc(String(n.whatsapp || "").replace(/\D/g, ""))}">Escríbenos por WhatsApp</a>` + (n.telefonos || []).map(t => `<p><a href="tel:${esc(t.replace(/[^\d+]/g, ""))}">${esc(t)}</a></p>`).join("");
   const wa = String(n.whatsapp || "").replace(/\D/g, "");
+  $("#asistenteContacto").innerHTML = (wa ? `<a href="https://wa.me/${esc(wa)}">Escríbenos por WhatsApp</a>` : "") + (n.telefonos || []).map(t => `<p><a href="tel:${esc(t.replace(/[^\d+]/g, ""))}">${esc(t)}</a></p>`).join("");
   if (wa) { const a = $("#ladoWhatsapp"); a.href = "https://wa.me/" + wa; a.hidden = false; }
 }).catch(() => {});
 
